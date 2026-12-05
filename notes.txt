@@ -1,0 +1,6 @@
+SARIMA formula = (p,d,q) * (P,D,Q,s)
+here p=how many previous observations should we use, like 2 months, 3 months,
+d= if there is any need to remove the trend, 
+q= it is used to remember the last error, suppose the error predicted 100 and the actual outcome is 120 so error =20 will be remembered by SARIMA
+P,D,Q are the seasonal versions of p,d,q like instead of last months they look for 12 months
+s is the seasonal length suppose we let s=12 here 12 means 12 months
