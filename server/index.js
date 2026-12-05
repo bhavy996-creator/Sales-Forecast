@@ -20,20 +20,20 @@ app.get('/api/health', (req, res)=> {
         message: 'Adidas forecast API is live',
        })
     })
-//404 handeler - route not found
+//404 handler - route not found
 app.use((req, res) =>{
     res.status(404).json({
         success: false,
-        message: `Route &{req.url} not found`
+        message: `Route ${req.originalUrl} not found`,
     })
 })
 
-//500 handeler - server error
+//500 handler - server error
 app.use((err, req, res, next) =>{
     console.error(err.stack)
     res.status(500).json({
         success: false,
-        message: 'Something went wrong on the server'
+        message: 'Something went wrong on the server',
     })
 })
 const PORT = process.env.PORT || 5000
